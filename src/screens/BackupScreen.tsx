@@ -1,7 +1,7 @@
 import { kitTextFromFile } from "../kitPdf";
 import { kitSummary } from "../kitNote";
 import { useRef, useState } from "react";
-import { loadTemplate, saveTemplate } from "../storage";
+import { clearHadData, loadTemplate, saveTemplate } from "../storage";
 import { localDMY } from "../format";
 import { applyKit, fromB64, ratesKitOf, BadBackup, PasswordRequired, backupFileName, deliver, isEncrypted, parse, serialize } from "../backup";
 import { newData } from "../model";
@@ -117,7 +117,7 @@ export function BackupScreen() {
             ? "This browser has agreed to keep the app's data unless you clear it."
             : "The browser may remove this data if the phone runs low on space or the site is unused for a long time. Install the app to the Home Screen and back up regularly."}
         </p>
-        <button className="danger" onClick={() => confirm("Erase ALL entries and settings from this phone? This cannot be undone.") && replace(newData())}>Erase everything on this phone</button>
+        <button className="danger" onClick={() => { if (confirm("Erase ALL entries and settings from this phone? This cannot be undone.")) { void clearHadData(); replace(newData()); } }}>Erase everything on this phone</button>
       </section>
       {askDialog}
     </>
