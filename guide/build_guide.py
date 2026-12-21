@@ -142,6 +142,9 @@ s.append(callout("File will not download or will not load?", [
  "Check that you have a signal, then tap the file in WhatsApp again, or ask for it to be sent again.",
  "<b>Sent by email?</b> Save the attachment to your phone first (Downloads on Android, Save to Files on iPhone) and pick that saved file. Do not open it in another PDF app and save it again, print it, or use Save as: that can remove the starter kit from the PDF, and the app then says <b>That PDF has lost the starter kit</b>. If that happens, ask the sender for the starter kit again, or for the <b>text file (.txt)</b> version: in the sender's app, <b>Settings, Share this app, Sending by email? Download the starter kit as a text file</b>. Email does not change a text file. Pick the .txt file the same way.",
  "WhatsApp does not download files by itself. Tap the file once, that is normal.",
+ "<b>Install the app first, then load the starter kit.</b> A kit loaded in a browser tab is not carried over to the app on your home screen, which then opens empty. Always open the app from its home screen icon.",
+ "<b>The app opened empty?</b> If it says <b>Your saved data is gone from this phone</b>, something on the phone removed it (a storage clean-up or a browser setting). Enter your name, then load the starter kit again, or restore your latest backup in Settings, Backup &amp; restore.",
+ "<b>Could not read your data?</b> Your data is still there. Close the app completely and open it again, or tap <b>Try again</b>. If a red note says <b>Your last change could not be saved</b>, the phone is nearly full: free up space, then make the change again.",
  "The starter kit holds company pay rates. Only pass it to colleagues."], WARN, WARNB))
 
 s.append(Paragraph('<a name="p3"/>Part 3. Bring in your spreadsheet (optional)', h1))

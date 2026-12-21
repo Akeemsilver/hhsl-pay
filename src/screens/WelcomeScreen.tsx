@@ -10,7 +10,7 @@ import { userNameOf } from "../model";
 
 /** First start. Step 1: your name (printed on payslips and timesheets). Step 2: get the starter kit with the pay rates. */
 export function WelcomeScreen() {
-  const { data, update, replace } = useStore();
+  const { data, update, replace, cleared } = useStore();
   const { open } = useNav();
   const [name, setName] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -30,11 +30,20 @@ export function WelcomeScreen() {
     </>
   );
 
+  // Nothing is saved on this phone any more, but it held data before: something on the phone removed it.
+  const lost = cleared ? (
+    <div className="data-cleared" role="status">
+      <strong>Your saved data is gone from this phone.</strong>
+      <span className="muted small">Something on the phone removed it, for example a storage clean-up or a browser setting, or the app was opened from a different browser. Enter your name again, then load your starter kit or restore a backup to get back to where you were.</span>
+    </div>
+  ) : null;
+
   if (!hasName) {
     const ok = name.trim().length > 0;
     const save = () => ok && update((d) => ({ ...d, userName: name.trim() }));
     return (
       <div className="welcome">
+        {lost}
         <p className="muted small">Step 1 of 2</p>
         <h1>Welcome</h1>
         <p className="muted">Everything stays on this phone. What is your name? It is printed on your payslips and timesheets, and you can change it later in Settings.</p>
@@ -67,6 +76,7 @@ export function WelcomeScreen() {
 
   return (
     <div className="welcome">
+      {lost}
       <p className="muted small">Step 2 of 2</p>
       <h1>Get your starter kit</h1>
       <p className="muted">The starter kit is a small file with the pay rates for each site and the timesheet form, so you do not have to type rates in or find the form. It has no pay or personal information in it.</p>

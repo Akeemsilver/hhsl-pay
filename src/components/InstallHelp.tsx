@@ -4,6 +4,7 @@ export function InstallHelp({ open }: { open?: "android" | "iphone" }) {
     <div className="install-help">
       <details open={open === "android"}>
         <summary>Android (Chrome)</summary>
+        <p className="muted small"><strong>Install first, then load the starter kit.</strong> A kit loaded in a browser tab is not carried over to the app on your home screen.</p>
         <ol className="steps">
           <li>Open the app's link in <strong>Chrome</strong>. Do not use a private tab or a browser inside another app such as WhatsApp.</li>
           <li>Tap the <strong>Install app</strong> button on the Home screen. Or tap the three dots at the top right, then <strong>Install app</strong> (or <strong>Add to Home screen</strong>).</li>
@@ -13,6 +14,7 @@ export function InstallHelp({ open }: { open?: "android" | "iphone" }) {
       </details>
       <details open={open === "iphone"}>
         <summary>iPhone or iPad (Safari)</summary>
+        <p className="muted small"><strong>Install first, then load the starter kit.</strong> A kit loaded in a browser tab is not carried over to the app on your home screen.</p>
         <ol className="steps">
           <li>Open the app's link in <strong>Safari</strong>. (Chrome on iPhone can also do it, from its Share menu, but Safari is the most reliable.)</li>
           <li>Tap the <strong>Share</strong> button, the square with an arrow pointing up, at the bottom of the screen (at the top on an iPad).</li>

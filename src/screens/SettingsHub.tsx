@@ -1,4 +1,4 @@
-import { loadTemplate } from "../storage";
+import { clearHadData, loadTemplate } from "../storage";
 import { useBarHeight } from "../barHeight";
 import { ShareGuide } from "../components/ShareGuide";
 import { InstallHelp } from "../components/InstallHelp";
@@ -277,6 +277,7 @@ export function SettingsHub() {
                 };
               });
             } else {
+              void clearHadData();
               replace(newData());
               setTheme("light");
               selectTab("home");
